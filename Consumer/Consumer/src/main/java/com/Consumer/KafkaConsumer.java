@@ -8,6 +8,11 @@ public class KafkaConsumer {
 
     @KafkaListener(topics = "my-topic", groupId = "my-new-group")
     public void listen(String message) {
-        System.out.println("Receieved mesage: " + message);
+        System.out.println("Received message 1: " + message);
+    }
+
+    @KafkaListener(topics = "dipankar-topic", groupId = "my-new-group")
+    public void listen2(String message) {
+        System.out.println("Received message 2: " + message);
     }
 }

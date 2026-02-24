@@ -16,8 +16,10 @@ public class KafkaProducer {
     @PostMapping("/send")
     public String sendMessage(@RequestParam String message) {
         kafkaTemplate.send("my-topic", message);
+        kafkaTemplate.send("dipankar-topic", message + " done");
         return "message sent: " + message;
     }
+
 }
 
 //Kafka-template is a spring boot class that allows you to easily send messages to the kafka topics.

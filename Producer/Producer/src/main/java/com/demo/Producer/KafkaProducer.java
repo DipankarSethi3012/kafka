@@ -7,17 +7,18 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api")
 public class KafkaProducer {
 
-    private final KafkaTemplate<String, String> kafkaTemplate; //key-object
+    private final KafkaTemplate<String, RiderLocation> kafkaTemplate; //key-object
 
-    public KafkaProducer(KafkaTemplate<String, String> kafkaTemplate) {
+    public KafkaProducer(KafkaTemplate<String, RiderLocation> kafkaTemplate) {
         this.kafkaTemplate = kafkaTemplate;
     }
 
     @PostMapping("/send")
     public String sendMessage(@RequestParam String message) {
-        kafkaTemplate.send("my-topic", message);
-        kafkaTemplate.send("dipankar-topic", message + " done");
-        return "message sent: " + message;
+//        kafkaTemplate.send("my-topic", message);
+        RiderLocation riderLocation = new RiderLocation("124", 28.61, 7.32);
+        kafkaTemplate.send("dipankar-topic", "2",riderLocation);
+        return "message sent: " + riderLocation.toString();
     }
 
 }

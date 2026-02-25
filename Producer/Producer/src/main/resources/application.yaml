@@ -10,3 +10,9 @@ spring:
       properties:
         spring.json.add.type.headers: false
 
+  cloud:
+    function:
+      definition: uppercase
+    function.web.path: /uppercase
+
+
